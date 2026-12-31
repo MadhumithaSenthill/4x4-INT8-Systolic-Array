@@ -18,7 +18,6 @@
 // Additional Comments:
 // 
 //////////////////////////////////////////////////////////////////////////////////
-
 module top_module(
 
 input clk,
@@ -45,9 +44,7 @@ output [15:0]C41,C42,C43,C44
 );
 
 wire enable;
-
-
-controller C1(
+   controller C1(
 
 .clk(clk),
 .reset(reset),
@@ -115,9 +112,6 @@ systolic_4x4 S1(
 .C42(C42),
 .C43(C43),
 .C44(C44)
-
-);
+   );
 
 endmodule
-
-   
