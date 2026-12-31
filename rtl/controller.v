@@ -20,31 +20,53 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 
-module controller(
-input clk,
-input reset,
-input start,
-output reg enable,
-output reg done
+
+module controller #(
+    parameter TOTAL_CYCLES = 10
+)(
+    input clk,
+    input reset,
+    input start,
+    output reg enable,
+    output reg done
 );
-reg[7:0]counter;
-always@(posedge clk)
-begin
-if(reset)
-begin
-   counter<=0;
-   enable<=0;
-   done<=0;
-   end
-else if(start)
-begin
- enable<=1;
-   counter<=counter+1;
- if(counter==8)
- begin
-  enable<=0;
-  done<=1;
-  end  
- end
-end        
+
+localparam IDLE = 2'b00;
+localparam RUN  = 2'b01;
+localparam FINISH = 2'b10;
+
+reg [1:0] state;
+reg [3:0] counter;
+
+always @(posedge clk) begin
+
+    if (reset) begin
+        state   <= IDLE;
+        counter <= 0;
+    end
+
+    else begin
+case (state)
+        IDLE: begin
+            enable = 0;
+            done = 0;
+        end
+
+        RUN: begin
+            enable = 1;
+            done = 0;
+        end
+
+        FINISH: begin
+            enable = 0;
+            done = 1;
+        end
+
+        default: begin
+            enable = 0;
+            done = 0;
+        end
+
+    endcase
+  end
 endmodule
