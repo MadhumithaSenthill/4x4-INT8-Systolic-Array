@@ -19,12 +19,7 @@
 // 
 //////////////////////////////////////////////////////////////////////////////////
 
-
-
-
-module tb();
-
-//-------------INPUTS-----------------
+module top_module_tb();
 
 reg clk;
 reg reset;
@@ -41,18 +36,13 @@ reg [7:0] B31,B32,B33,B34;
 reg [7:0] B41,B42,B43,B44;
 
 
-//-------------OUTPUTS----------------
-
 wire done;
 
 wire [15:0] C11,C12,C13,C14;
 wire [15:0] C21,C22,C23,C24;
 wire [15:0] C31,C32,C33,C34;
 wire [15:0] C41,C42,C43,C44;
-
-
-//-----------TOP MODULE---------------
-
+    
 top_module uut(
 
 .clk(clk),
@@ -75,7 +65,6 @@ top_module uut(
 .C21(C21),.C22(C22),.C23(C23),.C24(C24),
 .C31(C31),.C32(C32),.C33(C33),.C34(C34),
 .C41(C41),.C42(C42),.C43(C43),.C44(C44)
-
 );
 
 
@@ -87,6 +76,9 @@ always #5 clk=~clk;
 //----------TEST CASE----------------
 
 initial begin
+ $dumpfile("wave.vcd");
+ $dumpvars(0,top_module_tb);
+
 
 clk=0;
 reset=1;
@@ -97,8 +89,6 @@ start=0;
 
 #20;
 reset=0;
-
-
 //-----------MATRIX-A----------------
 
 A11=1; A12=2; A13=3; A14=4;
@@ -119,8 +109,10 @@ B41=4; B42=4; B43=4; B44=4;
 
 #10;
 start=1;
+    
 
 #10;
+    #10;
 start=0;
 
 
@@ -159,5 +151,3 @@ $finish;
 end
 
 endmodule
-
-    
