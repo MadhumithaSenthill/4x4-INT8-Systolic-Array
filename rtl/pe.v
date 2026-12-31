@@ -19,28 +19,52 @@
 // 
 //////////////////////////////////////////////////////////////////////////////////
 
+module pe(
+    input clk,
+    input reset,
+    input enable,
 
-        IDLE: begin
-            enable = 0;
-            done = 0;
-        end
+    input valid_a_in,
+    input valid_b_in,
 
-        RUN: begin
-            enable = 1;
-            done = 0;
-        end
+    input [7:0] A_in,
+    input [7:0] B_in,
 
-        FINISH: begin
-            enable = 0;
-            done = 1;
-        end
+    output reg valid_a_out,
+    output reg valid_b_out,
 
-        default: begin
-            enable = 0;
-            done = 0;
-        end
+    output reg [7:0] A_out,
+    output reg [7:0] B_out,
 
-    endcase
-  end
+    output reg [15:0] result
+);
+
+always @(posedge clk) begin
+
+    if (reset) begin
+        A_out <= 0;
+        B_out <= 0;
+
+        valid_a_out <= 0;
+        valid_b_out <= 0;
+
+        result <= 0;
+    end
+
+    else if (enable) begin
+
+        A_out <= A_in;
+        B_out <= B_in;
+
+        valid_a_out <= valid_a_in;
+        valid_b_out <= valid_b_in;
+
+        if (valid_a_in && valid_b_in)
+            result <= result + (A_in * B_in);
+
+    end
+
+end
+
 endmodule
-
+      
