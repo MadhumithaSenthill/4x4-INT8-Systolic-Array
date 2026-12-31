@@ -20,21 +20,27 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 
-module pe(
-  input clk,
-  input reset,
-  input enable,
-  input[7:0]A,
-  input[7:0]B,
-  output reg[15:0]C
-    );
-  always@(posedge clk)
-  begin
-  if(reset)
-     C<=16'b0;
-  else if(enable)
-     C<=C+(A*B);
-  else
-     C<=C;      
-  end     
+        IDLE: begin
+            enable = 0;
+            done = 0;
+        end
+
+        RUN: begin
+            enable = 1;
+            done = 0;
+        end
+
+        FINISH: begin
+            enable = 0;
+            done = 1;
+        end
+
+        default: begin
+            enable = 0;
+            done = 0;
+        end
+
+    endcase
+  end
 endmodule
+
